@@ -1,0 +1,9 @@
+{
+  "name": "9xrun Cricket",
+  "short_name": "9xrun",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "description": "Cricket scores and scorecards"
+}

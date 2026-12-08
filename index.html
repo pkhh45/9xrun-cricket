@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>9xrun Cricket</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--muted:#9aa8c2;--accent:#f5b82e;--green:#25c48a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f8fc;font:16px system-ui,Arial}
+header{padding:22px 18px;background:linear-gradient(120deg,#18233d,#101629);border-bottom:1px solid #26324c}
+.brand{font-size:25px;font-weight:900;letter-spacing:.3px}.brand span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.wrap{max-width:760px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:4px 0 16px}
+button{border:0;border-radius:12px;padding:11px 15px;background:#222e49;color:#dbe4f5;font-weight:700;white-space:nowrap}
+button.active{background:var(--accent);color:#171717}
+.card{background:var(--panel);border:1px solid #263451;border-radius:17px;padding:16px;margin-bottom:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:11px;font-weight:800;color:#111;background:var(--accent);padding:5px 8px;border-radius:20px}
+.muted{color:var(--muted);font-size:13px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.team{background:#202b43;border-radius:13px;padding:13px}.team b{display:block;font-size:15px}.score{font-size:22px;font-weight:900;margin-top:5px}
+.notice{font-size:12px;color:#ffd98a;background:#3a2d14;border:1px solid #6b501c;border-radius:12px;padding:11px;margin:12px 0}
+h2{font-size:18px;margin:4px 0 13px}.listrow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2a3650}
+.ball{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;background:#263653;border-radius:50%;margin:4px;font-weight:800}
+.hidden{display:none}.small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#72809a;font-size:12px;padding:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><div class="brand">9xrun <span>CRICKET</span></div><div class="sub">Live scores • Ball by ball • Scorecards</div></div></header>
+<main class="wrap">
+<div class="notice">डेमो मोड: नीचे दिखाया गया स्कोर उदाहरण के लिए है, लाइव मैच डेटा नहीं। असली स्कोर के लिए API सर्वर कनेक्शन जोड़ना बाकी है।</div>
+<nav class="tabs">
+<button class="active" data-tab="live">Live</button><button data-tab="upcoming">Upcoming</button><button data-tab="scorecard">Scorecard</button><button data-tab="balls">Ball by Ball</button>
+</nav>
+<section id="live" class="pane">
+<div class="card">
+<div class="row"><span class="muted">DEMO MATCH • T20</span><span class="tag">DEMO</span></div>
+<h2 style="margin-top:14px">India vs Australia</h2>
+<div class="teams">
+<div class="team"><b>🇮🇳 India</b><div class="score">178/5</div><div class="muted">20.0 overs</div></div>
+<div class="team"><b>🇦🇺 Australia</b><div class="score">92/2</div><div class="muted">10.4 overs</div></div>
+</div>
+<div class="row"><span class="muted">Example status</span><b>Australia need 87 runs</b></div>
+</div>
+</section>
+<section id="upcoming" class="pane hidden">
+<div class="card"><h2>Upcoming matches</h2><div class="listrow"><span>Team A vs Team B</span><span class="muted">Demo fixture</span></div><div class="listrow"><span>Team C vs Team D</span><span class="muted">Demo fixture</span></div><p class="small">मैच शेड्यूल API से आने पर यहाँ अपने-आप दिखेगा।</p></div>
+</section>
+<section id="scorecard" class="pane hidden">
+<div class="card"><h2>Scorecard (Demo)</h2><div class="listrow"><b>Batter</b><b>R (B)</b></div><div class="listrow"><span>Player One</span><b>64 (38)</b></div><div class="listrow"><span>Player Two</span><b>42 (29)</b></div><div class="listrow"><b>Bowler</b><b>O - R - W</b></div><div class="listrow"><span>Bowler One</span><b>3.4 - 28 - 2</b></div></div>
+</section>
+<section id="balls" class="pane hidden">
+<div class="card"><h2>Recent balls (Demo)</h2><div><span class="ball">1</span><span class="ball">4</span><span class="ball">0</span><span class="ball">W</span><span class="ball">2</span><span class="ball">1</span></div><p class="small">बॉल-बाय-बॉल फीड उपलब्ध API endpoint से जोड़ी जाएगी।</p></div>
+</section>
+<div class="card"><h2>अगला कदम: Live API</h2><p class="small">API key को वेबसाइट के HTML में न डालें। उसे backend/server पर सुरक्षित रखें। Backend से /api/matches और /api/match/{id} जैसे endpoints बनाकर इस ऐप से जोड़ा जाएगा। फ्री API में लाइव बॉल-बाय-बॉल की सीमा हो सकती है।</p></div>
+</main>
+<footer>9xrun Cricket • Demo build</footer>
+<script>
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.pane').forEach(x=>x.classList.add('hidden'));
+ btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.remove('hidden');
+}));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
